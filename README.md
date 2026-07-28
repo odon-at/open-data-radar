@@ -26,6 +26,16 @@ Some Python/scripting, an interest in data licensing, basic HTML/CSS, and a knac
 
 A set of rated datasets, a rough pipeline for doing more of this, and some form of public-facing register — shaped by whatever turns out to be worth building.
 
+## Local development
+
+The current prototype is a single static page: [index.html](index.html). No build step or server is required — just open it directly in a browser:
+
+```
+open index.html
+```
+
+(On Linux/Windows, double-click the file or use `xdg-open index.html` / `start index.html`.)
+
 ---
 
 [odon.at](https://odon.at)
