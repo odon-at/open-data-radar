@@ -7,12 +7,15 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
   body { background-color: #f8f9fa; }
-  th[data-sort] { cursor: pointer; white-space: nowrap; user-select: none; }
-  th[data-sort]:hover { background-color: rgba(0, 0, 0, .05); }
+  th[data-sort] { cursor: pointer; user-select: none; }
+  th[data-sort]:hover { background-color: var(--bs-table-hover-bg); color: var(--bs-table-hover-color); }
   .sort-arrow { opacity: .35; font-size: .75em; margin-left: .25em; }
   th[data-sort].sort-asc .sort-arrow,
   th[data-sort].sort-desc .sort-arrow { opacity: 1; }
   td { vertical-align: middle; }
+  .datasets-table { table-layout: fixed; width: 100%; }
+  .datasets-table th,
+  .datasets-table td { overflow-wrap: break-word; word-break: break-word; }
 </style>
 </head>
 <body>
@@ -20,7 +23,7 @@
 
   <header class="mb-4">
     <h1 class="h3 mb-1">Open Data Radar</h1>
-    <p class="text-muted mb-0">Bewertung der technischen und rechtlichen Offenheit österreichischer Open-Data-Datensätze.</p>
+    <p class="text-muted mb-0">Bewertung der technischen und rechtlichen Offenheit österreichischer Open-Data-Datensätze nach dem ODMM-Modell.</p>
   </header>
 
   <div class="row mb-3 align-items-center">
@@ -33,15 +36,24 @@
   </div>
 
   <div class="table-responsive shadow-sm">
-    <table class="table table-striped table-hover bg-white align-middle mb-0">
+    <table class="table table-striped table-hover bg-white align-middle mb-0 datasets-table">
+      <colgroup>
+        <col style="width: 15%">
+        <col style="width: 19%">
+        <col style="width: 10%">
+        <col style="width: 8%">
+        <col style="width: 18%">
+        <col style="width: 8%">
+        <col style="width: 22%">
+      </colgroup>
       <thead class="table-dark">
         <tr>
           <th data-sort="name" data-type="text">Name<span class="sort-arrow">▲</span></th>
           <th data-sort="beschreibung" data-type="text">Beschreibung<span class="sort-arrow">▲</span></th>
-          <th data-sort="quelle" data-type="text">Quelle<span class="sort-arrow">▲</span></th>
-          <th data-sort="technisch" data-type="number">Technische Offenheit<span class="sort-arrow">▲</span></th>
+          <th data-sort="link" data-type="text">Link<span class="sort-arrow">▲</span></th>
+          <th data-sort="technisch" data-type="number">Technische Offenheit (ODMM)<span class="sort-arrow">▲</span></th>
           <th data-sort="begruendungT" data-type="text">Begründung (T)<span class="sort-arrow">▲</span></th>
-          <th data-sort="rechtlich" data-type="number">Rechtliche Offenheit<span class="sort-arrow">▲</span></th>
+          <th data-sort="rechtlich" data-type="number">Rechtliche Offenheit (ODMM)<span class="sort-arrow">▲</span></th>
           <th data-sort="begruendungL" data-type="text">Begründung (L)<span class="sort-arrow">▲</span></th>
         </tr>
       </thead>
@@ -49,21 +61,29 @@
     </table>
   </div>
 
-  <p class="text-muted small mt-3">Quelle: <a href="tmp/Datensätzte.md">Datensätzte.md</a></p>
+  <p class="text-muted small mt-3">Quelle: <a href="data/datasets.md">data/datasets.md</a></p>
 </div>
 
 <script>
   const datasets = [
-    { name: "Verwaltungsstrafen nach der E-ScooterVO (Wien)", beschreibung: "Verwaltungsstrafverfahren nach der Wiener E-Scooter-Verordnung.", quelle: "data.gv.at", technisch: 5, begruendungT: "Offener Download, maschinenlesbare Formate.", rechtlich: 5, begruendungL: "CC BY 4.0." },
-    { name: "Straßenverkehrsunfälle mit Personenschaden (Linz, 2012–2024)", beschreibung: "Verkehrsunfälle mit Angaben zu Verletzten und Unfallarten.", quelle: "data.gv.at", technisch: 5, begruendungT: "CSV-Datei, frei herunterladbar.", rechtlich: 5, begruendungL: "CC BY 4.0." },
-    { name: "Straßenverkehrsunfälle mit Personenschaden (Linz, 1985–2011)", beschreibung: "Historische Unfallstatistik.", quelle: "data.gv.at", technisch: 5, begruendungT: "CSV, maschinenlesbar.", rechtlich: 5, begruendungL: "CC BY 4.0." },
-    { name: "Amtliche Statistiken – Mobilität (Innsbruck)", beschreibung: "Enthält Verkehrsunfälle mit Personenschaden sowie Fahrradverkehr.", quelle: "data.gv.at", technisch: 4, begruendungT: "Mehrere offene Formate verfügbar.", rechtlich: 5, begruendungL: "Offene Lizenz." },
-    { name: "Verkehrsunfälle mit Personenschaden (Innsbruck)", beschreibung: "Teil der Mobilitätsstatistik mit Unfallzahlen.", quelle: "data.gv.at", technisch: 4, begruendungT: "Frei downloadbar.", rechtlich: 5, begruendungL: "CC BY-Lizenz." },
-    { name: "Fahrradverleihsystem (Innsbruck)", beschreibung: "Daten zum öffentlichen Fahrradverleih als Ergänzung zur Radmobilität.", quelle: "data.gv.at", technisch: 4, begruendungT: "Offene Datensätze.", rechtlich: 5, begruendungL: "Offene Lizenz." },
-    { name: "Unfallhäufungsstellen Oberösterreich", beschreibung: "Geodaten zu Unfallschwerpunkten.", quelle: "data.gv.at", technisch: 4, begruendungT: "Offene Geodaten (ZIP/GIS).", rechtlich: 5, begruendungL: "CC BY 4.0." },
-    { name: "Unfallhäufungsstellen Wien", beschreibung: "Geografische Unfallhäufungsstellen im Stadtgebiet.", quelle: "data.gv.at", technisch: 4, begruendungT: "Maschinenlesbare Geodaten.", rechtlich: 5, begruendungL: "CC BY 4.0." },
-    { name: "EVIS.AT – Ungeplante Ereignismeldungen", beschreibung: "Verkehrsunfälle und Störungen im österreichischen Straßennetz, auch für Radverkehr.", quelle: "mobilitydata.gv.at / data.gv.at", technisch: 5, begruendungT: "API und strukturierte Daten.", rechtlich: 5, begruendungL: "Offene Nachnutzung." },
-    { name: "Verkehrsunfälle (allgemein)", beschreibung: "Allgemeine Unfallstatistik, auswertbar nach Fahrrad- bzw. E-Bike-Beteiligung.", quelle: "data.gv.at", technisch: 5, begruendungT: "Offene CSV-Dateien.", rechtlich: 5, begruendungL: "CC BY 4.0." },
+    { name: "Verwaltungsstrafen nach der E-ScooterVO (Wien)", beschreibung: "Verwaltungsstrafverfahren nach der Wiener E-Scooter-Verordnung.", link: "https://www.data.gv.at/datasets/b2921961-a0da-41e2-8281-3d027ca98e96", technisch: 3, begruendungT: "Offener Download, strukturierte Linked-Data-Veröffentlichung und maschinenlesbare Formate vorhanden. Keine dokumentierte API oder Versionierung.", rechtlich: 3, begruendungL: "CC BY 4.0 erlaubt Nutzung, Bearbeitung und Weiterverwendung, verlangt jedoch eine Quellenangabe." },
+    { name: "Straßenverkehrsunfälle mit Personenschaden (Linz, 2012–2024)", beschreibung: "Verkehrsunfälle mit Angaben zu Verletzten und Unfallarten.", link: "https://www.data.gv.at/datasets/fe536a32-76b8-491e-9686-50e431a3309e", technisch: 3, begruendungT: "CSV-Datei verfügbar, maschinenlesbare Struktur und Metadaten vorhanden. Keine API oder Versionierung.", rechtlich: 3, begruendungL: "CC BY 4.0 erlaubt offene Nutzung, jedoch mit Namensnennungspflicht." },
+    { name: "Straßenverkehrsunfälle mit Personenschaden (Linz, 1985–2011)", beschreibung: "Historische Unfallstatistik.", link: "https://www.data.gv.at/datasets/fe536a32-76b8-491e-9686-50e431a3309e", technisch: 3, begruendungT: "CSV-Dateien liegen in strukturierter Form vor und können automatisiert verarbeitet werden.", rechtlich: 3, begruendungL: "CC BY 4.0 mit Verpflichtung zur Quellenangabe." },
+    { name: "Amtliche Statistiken – Mobilität (Innsbruck)", beschreibung: "Enthält Verkehrsunfälle mit Personenschaden sowie Daten zum Fahrradverkehr.", link: "https://www.data.gv.at/datasets/5353adaa-d4c5-4219-9fbc-f42fa42c7913?locale=de", technisch: 3, begruendungT: "Mehrere strukturierte Datenformate und Metadaten vorhanden. Keine vollständige API-Integration.", rechtlich: 3, begruendungL: "Offene Lizenz (CC BY) mit Bedingungen zur Namensnennung." },
+    { name: "Verkehrsunfälle mit Personenschaden (Innsbruck)", beschreibung: "Teil der Mobilitätsstatistik mit Unfallzahlen.", link: "https://www.data.gv.at/datasets/5353adaa-d4c5-4219-9fbc-f42fa42c7913?locale=de", technisch: 3, begruendungT: "Frei herunterladbare strukturierte Daten mit Dokumentation.", rechtlich: 3, begruendungL: "CC BY-Lizenz erlaubt Nachnutzung mit Quellenangabe." },
+    { name: "Fahrradverleihsystem (Innsbruck)", beschreibung: "Daten zum öffentlichen Fahrradverleih als Ergänzung zur Radmobilität.", link: "https://www.data.gv.at/datasets?keywords=fahrradverleihsystem&locale=de", technisch: 3, begruendungT: "Offene strukturierte Datensätze mit maschinenlesbaren Formaten und Metadaten.", rechtlich: 3, begruendungL: "Offene Lizenz ermöglicht Nutzung, Bearbeitung und Weitergabe mit Attribution." },
+    { name: "Unfallhäufungsstellen Oberösterreich", beschreibung: "Geodaten zu Unfallschwerpunkten.", link: "https://www.data.gv.at/datasets/f1555963-a709-40bd-bb93-f1891c958912", technisch: 3, begruendungT: "Offene Geodaten (ZIP/GIS), räumlich auswertbar und mit Metadaten versehen. Keine API oder Versionierung.", rechtlich: 3, begruendungL: "CC BY 4.0 erlaubt Nachnutzung mit Namensnennung." },
+    { name: "Unfallhäufungsstellen Wien", beschreibung: "Geografische Unfallhäufungsstellen im Stadtgebiet.", link: "https://www.data.gv.at/datasets/583f08ac-4bb5-4a71-88e4-e8ded0f47819", technisch: 3, begruendungT: "Maschinenlesbare Geodaten verfügbar, jedoch keine vollständige Interoperabilität mit API und stabiler Versionierung.", rechtlich: 3, begruendungL: "CC BY 4.0 mit Verpflichtung zur Quellenangabe." },
+    { name: "EVIS.AT – Ungeplante Ereignismeldungen", beschreibung: "Verkehrsunfälle und Störungen im österreichischen Straßennetz, auch relevant für Radverkehr.", link: "https://mobilitydata.gv.at", technisch: 4, begruendungT: "API, strukturierte Daten und standardisierte Schnittstellen ermöglichen automatisierte Nutzung und Integration.", rechtlich: 3, begruendungL: "Offene Nachnutzung möglich, jedoch mit Lizenzbedingungen und Attribution." },
+    { name: "Verkehrsunfälle (allgemein)", beschreibung: "Allgemeine Unfallstatistik, auswertbar nach Fahrrad- bzw. E-Bike-Beteiligung.", link: "https://www.data.gv.at", technisch: 3, begruendungT: "Offene CSV-Dateien und strukturierte Daten vorhanden. Keine vollständige API oder Versionierung.", rechtlich: 3, begruendungL: "CC BY 4.0 erlaubt Nutzung und Bearbeitung mit Quellenangabe." },
+    { name: "Unfallanalyse: Unfälle mit Personenschaden – Rad- und Fußverkehr Tirol 2014–2023", beschreibung: "Analyse von Unfällen mit Radfahrenden und Fußgänger:innen, relevant für Fahrrad- und E-Bike-Unfälle.", link: "https://www.data.gv.at/datasets/e45b8aba0a0a8057152eae1475429537", technisch: 2, begruendungT: "PDF-Dokument vorhanden, aber keine strukturierte CSV-/JSON-Datenbasis. Eine Weiterverarbeitung erfordert zusätzliche Extraktion und Überprüfung.", rechtlich: 3, begruendungL: "CC BY 4.0 erlaubt Nutzung, Bearbeitung und Veröffentlichung mit Quellenangabe." },
+    { name: "Straßenverkehrsunfälle mit Personenschaden (Linz)", beschreibung: "Unfallstatistik mit Unfallarten und beteiligten Verkehrsteilnehmern. Fahrrad- und E-Bike-Unfälle können ausgewertet werden.", link: "https://www.data.gv.at/datasets/fe536a32-76b8-491e-9686-50e431a3309e", technisch: 3, begruendungT: "CSV-Struktur, maschinenlesbare Daten und Metadaten vorhanden. Keine API oder Versionierung verfügbar.", rechtlich: 3, begruendungL: "CC BY 4.0 mit Verpflichtung zur Namensnennung." },
+    { name: "Straßenverkehrsunfälle mit Personenschaden ab 2013 (Österreich)", beschreibung: "Österreichweite Unfallinformationen mit Möglichkeit zur Analyse von Radverkehrsunfällen.", link: "https://www.data.gv.at/datasets/77e3a534-8234-38bf-aab0-15f262c2318d", technisch: 3, begruendungT: "GIS-basierte Bereitstellung mit strukturierten Geodaten und vorhandenen Metadaten. Keine API mit Versionierung.", rechtlich: 3, begruendungL: "Offene Nutzung möglich, jedoch bestehen Lizenzbedingungen." },
+    { name: "Kraftfahrzeugbestand und Straßenverkehrsunfälle Vorarlberg", beschreibung: "Enthält Verkehrsunfallstatistiken und ermöglicht Vergleiche mit Rad- und E-Bike-Verkehr.", link: "https://www.data.gv.at/datasets/kraftfahrzeugbestand-und-strassenverkehrsunfaelle", technisch: 3, begruendungT: "Strukturierte Statistikdaten und Downloadmöglichkeiten vorhanden.", rechtlich: 3, begruendungL: "CC BY 4.0 erlaubt Nachnutzung mit Quellenangabe." },
+    { name: "Amtliche Statistiken – Mobilität Innsbruck", beschreibung: "Enthält Verkehrsunfälle mit Personenschaden sowie Daten zum Fahrradverkehr.", link: "https://www.data.gv.at/datasets/5353adaa-d4c5-4219-9fbc-f42fa42c7913", technisch: 3, begruendungT: "Strukturierte Mobilitätsdaten mit Metadaten und offenen Formaten verfügbar.", rechtlich: 3, begruendungL: "Offene Lizenz der Stadt Innsbruck mit Namensnennungspflicht." },
+    { name: "Unfallhäufungsstellen Oberösterreich", beschreibung: "Geografische Darstellung von Unfallschwerpunkten, relevant für Fahrrad- und E-Bike-Sicherheit.", link: "https://www.data.gv.at/datasets/f1555963-a709-40bd-bb93-f1891c958912", technisch: 3, begruendungT: "GIS-ZIP-Daten, maschinenlesbar und räumlich auswertbar. Metadaten vorhanden.", rechtlich: 3, begruendungL: "CC BY 4.0 erlaubt offene Nutzung mit Attribution." },
+    { name: "Unfallhäufungsstellen Wien", beschreibung: "Räumliche Darstellung von Unfallstellen im Wiener Verkehrsnetz.", link: "https://www.data.gv.at/datasets/583f08ac-4bb5-4a71-88e4-e8ded0f47819", technisch: 2, begruendungT: "Download verfügbar, jedoch eingeschränkte Weiterverarbeitung gegenüber vollständig offenen GIS-Daten.", rechtlich: 3, begruendungL: "CC BY 4.0 mit Namensnennungspflicht." },
+    { name: "Verwaltungsstrafen nach der E-ScooterVO Wien", beschreibung: "Daten zu Verstößen im Zusammenhang mit E-Scootern. Kein direkter Unfalldatensatz, aber relevant für E-Scooter-Sicherheit.", link: "https://www.data.gv.at/datasets/b2921961-a0da-41e2-8281-e8ded0f47819", technisch: 3, begruendungT: "Strukturierte Linked-Data-Veröffentlichung vorhanden. Maschinenlesbare Daten und Metadaten verfügbar.", rechtlich: 3, begruendungL: "CC BY 4.0 erlaubt Nutzung und Weiterverarbeitung mit Quellenangabe." },
   ];
 
   const tableBody = document.getElementById("tableBody");
@@ -74,9 +94,15 @@
   let sortKey = null;
   let sortDir = 1; // 1 = ascending, -1 = descending
 
-  function ratingBadge(value) {
+  function ratingBadge(value, prefix) {
     const variant = value >= 5 ? "success" : value >= 4 ? "primary" : value >= 3 ? "warning text-dark" : "danger";
-    return `<span class="badge bg-${variant}">${value}/5</span>`;
+    return `<span class="badge bg-${variant}">${prefix}${value}</span>`;
+  }
+
+  function linkCell(url) {
+    let label = url;
+    try { label = new URL(url).hostname.replace(/^www\./, ""); } catch (e) { /* keep raw url */ }
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
   }
 
   function render() {
@@ -100,10 +126,10 @@
         <tr>
           <td>${row.name}</td>
           <td>${row.beschreibung}</td>
-          <td>${row.quelle}</td>
-          <td>${ratingBadge(row.technisch)}</td>
+          <td>${linkCell(row.link)}</td>
+          <td>${ratingBadge(row.technisch, "T")}</td>
           <td>${row.begruendungT}</td>
-          <td>${ratingBadge(row.rechtlich)}</td>
+          <td>${ratingBadge(row.rechtlich, "L")}</td>
           <td>${row.begruendungL}</td>
         </tr>
       `).join("")
