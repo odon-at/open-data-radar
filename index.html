@@ -25,9 +25,15 @@
 <nav class="navbar navbar-dark bg-dark border-bottom border-body">
   <div class="container-lg">
     <span class="navbar-brand mb-0 h1"><i class="bi bi-broadcast me-2"></i>Open Data Radar <span aria-hidden="true">🇦🇹</span></span>
-    <a class="btn btn-outline-light btn-sm" href="https://github.com/odon-at/open-data-radar/" target="_blank" rel="noopener noreferrer">
-      <i class="bi bi-github me-1"></i>GitHub
-    </a>
+    <div class="d-flex align-items-center gap-2">
+      <div class="btn-group btn-group-sm" role="group" aria-label="Sprachauswahl / Language switch">
+        <button type="button" class="btn btn-outline-light" data-lang="de">DE</button>
+        <button type="button" class="btn btn-outline-light" data-lang="en">EN</button>
+      </div>
+      <a class="btn btn-outline-light btn-sm" href="https://github.com/odon-at/open-data-radar/" target="_blank" rel="noopener noreferrer">
+        <i class="bi bi-github me-1"></i>GitHub
+      </a>
+    </div>
   </div>
 </nav>
 
@@ -35,9 +41,16 @@
 
   <div class="card border-0 shadow-sm mb-4">
     <div class="card-body p-4">
-      <p class="mb-2 fs-5"><strong>Das Open Data Radar ist eine Auflistung von Open Data mit Bezug zu Österreich.</strong></p>
-      <p class="mb-2">Jeder Datensatz wird mithilfe des <a href="https://odon.at/en/open-data/#odmm" target="_blank" rel="noopener noreferrer">ODMM</a> von ODON hinsichtlich seiner technischen und rechtlichen Offenheit bewertet.</p>
-      <p class="text-muted small mb-0">Die aktuelle Version ist im Rahmen eines <a href="https://odon.at/en/internships/" target="_blank" rel="noopener noreferrer">Praktikums</a> bei ODON entstanden, durchgeführt von <a href="https://www.linkedin.com/in/michael-ebalukhe-639b90421" target="_blank" rel="noopener noreferrer">Michael Ebalukhe</a>. Das Projekt ist unter der CC BY 4.0 Lizenz auf <a href="https://github.com/odon-at/open-data-radar/" target="_blank" rel="noopener noreferrer">GitHub</a> veröffentlicht. Bei Interesse an einer Mitarbeit freuen wir uns über eine E-Mail an <a href="mailto:info@odon.at">info@odon.at</a>.</p>
+      <div id="introDe" class="lang-block">
+        <p class="mb-2 fs-5"><strong>Das Open Data Radar ist eine Auflistung von Open Data mit Bezug zu Österreich.</strong></p>
+        <p class="mb-2">Jeder Datensatz wird mithilfe des <a href="https://odon.at/en/open-data/#odmm" target="_blank" rel="noopener noreferrer">ODMM</a> von ODON hinsichtlich seiner technischen und rechtlichen Offenheit bewertet.</p>
+        <p class="text-muted small mb-0">Die aktuelle Version ist im Rahmen eines <a href="https://odon.at/en/internships/" target="_blank" rel="noopener noreferrer">Praktikums</a> bei ODON entstanden, durchgeführt von <a href="https://www.linkedin.com/in/michael-ebalukhe-639b90421" target="_blank" rel="noopener noreferrer">Michael Ebalukhe</a>. Das Projekt ist unter der CC BY 4.0 Lizenz auf <a href="https://github.com/odon-at/open-data-radar/" target="_blank" rel="noopener noreferrer">GitHub</a> veröffentlicht. Bei Interesse an einer Mitarbeit freuen wir uns über eine E-Mail an <a href="mailto:info@odon.at">info@odon.at</a>.</p>
+      </div>
+      <div id="introEn" class="lang-block d-none">
+        <p class="mb-2 fs-5"><strong>The Open Data Radar is a listing of open data related to Austria.</strong></p>
+        <p class="mb-2">Each dataset is assessed for its technical and legal openness using the <a href="https://odon.at/en/open-data/#odmm" target="_blank" rel="noopener noreferrer">ODMM</a> from ODON.</p>
+        <p class="text-muted small mb-0">The current version was created as part of an <a href="https://odon.at/en/internships/" target="_blank" rel="noopener noreferrer">internship</a> at ODON, carried out by <a href="https://www.linkedin.com/in/michael-ebalukhe-639b90421" target="_blank" rel="noopener noreferrer">Michael Ebalukhe</a>. The project is published under the CC BY 4.0 license on <a href="https://github.com/odon-at/open-data-radar/" target="_blank" rel="noopener noreferrer">GitHub</a>. If you're interested in contributing to the project, feel free to send us an email at <a href="mailto:info@odon.at">info@odon.at</a>.</p>
+      </div>
     </div>
   </div>
 
@@ -142,6 +155,20 @@
     { name: "Fahrradzählstellen Österreich", beschreibung: "Übersicht der Fahrradzählstellen.", link: "https://mobilitydata.gv.at/daten", technisch: 4, begruendungT: "API und offene Formate ermöglichen automatisierten Zugriff und technische Interoperabilität.", rechtlich: 3, begruendungL: "Offene Lizenz ermöglicht Wiederverwendung mit Quellenangabe." },
     { name: "Mobilitätsdaten Radverkehr", beschreibung: "Sammlung von Radverkehrsdaten Österreichs.", link: "https://mobilitydata.gv.at/daten", technisch: 4, begruendungT: "API, offene Standards und strukturierte Daten ermöglichen automatisierte Verarbeitung und Integration.", rechtlich: 3, begruendungL: "Offene Lizenz erlaubt Nutzung und Bearbeitung mit Namensnennung." },
   ];
+
+  const langButtons = document.querySelectorAll("[data-lang]");
+  const introDe = document.getElementById("introDe");
+  const introEn = document.getElementById("introEn");
+
+  function setLang(lang) {
+    introDe.classList.toggle("d-none", lang !== "de");
+    introEn.classList.toggle("d-none", lang !== "en");
+    langButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.lang === lang));
+    localStorage.setItem("odr-lang", lang);
+  }
+
+  langButtons.forEach(btn => btn.addEventListener("click", () => setLang(btn.dataset.lang)));
+  setLang(localStorage.getItem("odr-lang") === "en" ? "en" : "de");
 
   const tableBody = document.getElementById("tableBody");
   const filterInput = document.getElementById("filterInput");
