@@ -26,11 +26,29 @@
     <p class="text-muted mb-0">Bewertung der technischen und rechtlichen Offenheit österreichischer Open-Data-Datensätze zu Verkehrsunfällen und Radverkehr nach dem ODMM-Modell.</p>
   </header>
 
-  <div class="row mb-3 align-items-center">
-    <div class="col-md-6">
+  <div class="row g-2 mb-3 align-items-center">
+    <div class="col-12 col-md-4">
       <input type="search" id="filterInput" class="form-control" placeholder="Datensätze durchsuchen …" aria-label="Freitextfilter">
     </div>
-    <div class="col-md-6 text-md-end mt-2 mt-md-0">
+    <div class="col-12 col-md-4">
+      <select id="technischFilter" class="form-select" aria-label="Nach technischer Offenheit filtern">
+        <option value="">Technische Offenheit: alle</option>
+        <option value="4" title="Über API bzw. standardisierte Schnittstelle automatisiert abrufbar">T4 – API / automatisiert nutzbar</option>
+        <option value="3" title="Strukturiertes, nicht-proprietäres, maschinenlesbares Format (z. B. CSV, GeoJSON)">T3 – Strukturiert & maschinenlesbar</option>
+        <option value="2" title="Maschinenlesbar, aber proprietäres oder unzureichend dokumentiertes Format (z. B. Shapefile, ZIP)">T2 – Eingeschränkt maschinenlesbar</option>
+        <option value="1" title="Extraktion erforderlich: Daten liegen vor, müssen aber erst extrahiert werden, z. B. mit KI-Unterstützung aus einem PDF">T1 – Extraktion erforderlich</option>
+      </select>
+    </div>
+    <div class="col-12 col-md-3">
+      <select id="rechtlichFilter" class="form-select" aria-label="Nach rechtlicher Offenheit filtern">
+        <option value="">Rechtliche Offenheit: alle</option>
+        <option value="4" title="Gemeinfrei bzw. ohne Nutzungsbeschränkung, z. B. CC0">L4 – Vollständig offen</option>
+        <option value="3" title="Offene Lizenz mit Pflicht zur Namensnennung, z. B. CC BY 4.0">L3 – Offen mit Namensnennung</option>
+        <option value="2" title="Nutzung nur mit Einschränkungen möglich, z. B. nicht-kommerziell">L2 – Eingeschränkt nutzbar</option>
+        <option value="1" title="Keine eindeutig ausgewiesene Lizenz erkennbar">L1 – Lizenz unklar</option>
+      </select>
+    </div>
+    <div class="col-12 col-md-1 text-md-end">
       <span id="rowCount" class="text-muted small"></span>
     </div>
   </div>
@@ -103,6 +121,8 @@
 
   const tableBody = document.getElementById("tableBody");
   const filterInput = document.getElementById("filterInput");
+  const technischFilter = document.getElementById("technischFilter");
+  const rechtlichFilter = document.getElementById("rechtlichFilter");
   const rowCount = document.getElementById("rowCount");
   const headers = document.querySelectorAll("th[data-sort]");
 
@@ -122,10 +142,15 @@
 
   function render() {
     const query = filterInput.value.trim().toLowerCase();
+    const technischValue = technischFilter.value;
+    const rechtlichValue = rechtlichFilter.value;
 
     let rows = datasets.filter(row =>
       Object.values(row).some(value => String(value).toLowerCase().includes(query))
     );
+
+    if (technischValue) rows = rows.filter(row => String(row.technisch) === technischValue);
+    if (rechtlichValue) rows = rows.filter(row => String(row.rechtlich) === rechtlichValue);
 
     if (sortKey) {
       rows.sort((a, b) => {
@@ -165,6 +190,8 @@
   });
 
   filterInput.addEventListener("input", render);
+  technischFilter.addEventListener("change", render);
+  rechtlichFilter.addEventListener("change", render);
 
   render();
 </script>
