@@ -5,82 +5,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Data Radar</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <style>
-  body { background-color: #f8f9fa; }
+  body { background-color: var(--bs-tertiary-bg); }
   th[data-sort] { cursor: pointer; user-select: none; }
   th[data-sort]:hover { background-color: var(--bs-table-hover-bg); color: var(--bs-table-hover-color); }
-  .sort-arrow { opacity: .35; font-size: .75em; margin-left: .25em; }
+  .sort-arrow { opacity: .35; font-size: .75em; margin-left: .25em; display: inline-block; }
   th[data-sort].sort-asc .sort-arrow,
   th[data-sort].sort-desc .sort-arrow { opacity: 1; }
+  th[data-sort].sort-desc .sort-arrow { transform: rotate(180deg); }
   td { vertical-align: middle; }
   .datasets-table { table-layout: fixed; width: 100%; }
-  .datasets-table th,
-  .datasets-table td { overflow-wrap: break-word; word-break: break-word; }
+  .datasets-table td { overflow-wrap: break-word; hyphens: auto; }
+  .datasets-table th { overflow-wrap: normal; }
 </style>
 </head>
 <body>
-<div class="container py-5">
 
-  <header class="mb-4">
-    <h1 class="h3 mb-1">Open Data Radar</h1>
-    <p class="mb-1"><mark>Das Open Data Radar ist eine Auflistung von Open Data mit Bezug zu Österreich.</mark> Jeder Datensatz wird mithilfe des <a href="https://odon.at/en/open-data/#odmm" target="_blank" rel="noopener noreferrer">ODMM</a> von ODON hinsichtlich seiner technischen und rechtlichen Offenheit bewertet.</p>
-    <p class="text-muted small mb-0">Die aktuelle Version ist im Rahmen eines <a href="https://odon.at/en/internships/" target="_blank" rel="noopener noreferrer">Praktikums</a> bei ODON entstanden, durchgeführt von <a href="https://www.linkedin.com/in/michael-ebalukhe-639b90421" target="_blank" rel="noopener noreferrer">Michael Ebalukhe</a>. Das Projekt ist unter der CC BY 4.0 Lizenz auf <a href="https://github.com/odon-at/open-data-radar/" target="_blank" rel="noopener noreferrer">GitHub</a> veröffentlicht. Bei Interesse an einer Mitarbeit freuen wir uns über eine E-Mail an <a href="mailto:info@odon.at">info@odon.at</a>.</p>
-  </header>
+<nav class="navbar navbar-dark bg-dark border-bottom border-body">
+  <div class="container-lg">
+    <span class="navbar-brand mb-0 h1"><i class="bi bi-broadcast me-2"></i>Open Data Radar <span aria-hidden="true">🇦🇹</span></span>
+    <a class="btn btn-outline-light btn-sm" href="https://github.com/odon-at/open-data-radar/" target="_blank" rel="noopener noreferrer">
+      <i class="bi bi-github me-1"></i>GitHub
+    </a>
+  </div>
+</nav>
 
-  <div class="row g-2 mb-3 align-items-center">
-    <div class="col-12 col-md-4">
-      <input type="search" id="filterInput" class="form-control" placeholder="Datensätze durchsuchen …" aria-label="Freitextfilter">
-    </div>
-    <div class="col-12 col-md-4">
-      <select id="technischFilter" class="form-select" aria-label="Nach technischer Offenheit filtern">
-        <option value="">Technische Offenheit: alle</option>
-        <option value="4" title="Über API bzw. standardisierte Schnittstelle automatisiert abrufbar">T4 – API / automatisiert nutzbar</option>
-        <option value="3" title="Strukturiertes, nicht-proprietäres, maschinenlesbares Format (z. B. CSV, GeoJSON)">T3 – Strukturiert & maschinenlesbar</option>
-        <option value="2" title="Maschinenlesbar, aber proprietäres oder unzureichend dokumentiertes Format (z. B. Shapefile, ZIP)">T2 – Eingeschränkt maschinenlesbar</option>
-        <option value="1" title="Extraktion erforderlich: Daten liegen vor, müssen aber erst extrahiert werden, z. B. mit KI-Unterstützung aus einem PDF">T1 – Extraktion erforderlich</option>
-      </select>
-    </div>
-    <div class="col-12 col-md-3">
-      <select id="rechtlichFilter" class="form-select" aria-label="Nach rechtlicher Offenheit filtern">
-        <option value="">Rechtliche Offenheit: alle</option>
-        <option value="4" title="Gemeinfrei bzw. ohne Nutzungsbeschränkung, z. B. CC0">L4 – Vollständig offen</option>
-        <option value="3" title="Offene Lizenz mit Pflicht zur Namensnennung, z. B. CC BY 4.0">L3 – Offen mit Namensnennung</option>
-        <option value="2" title="Nutzung nur mit Einschränkungen möglich, z. B. nicht-kommerziell">L2 – Eingeschränkt nutzbar</option>
-        <option value="1" title="Keine eindeutig ausgewiesene Lizenz erkennbar">L1 – Lizenz unklar</option>
-      </select>
-    </div>
-    <div class="col-12 col-md-1 text-md-end">
-      <span id="rowCount" class="text-muted small"></span>
+<div class="container-lg py-4 py-lg-5">
+
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-4">
+      <p class="mb-2 fs-5"><strong>Das Open Data Radar ist eine Auflistung von Open Data mit Bezug zu Österreich.</strong></p>
+      <p class="mb-2">Jeder Datensatz wird mithilfe des <a href="https://odon.at/en/open-data/#odmm" target="_blank" rel="noopener noreferrer">ODMM</a> von ODON hinsichtlich seiner technischen und rechtlichen Offenheit bewertet.</p>
+      <p class="text-muted small mb-0">Die aktuelle Version ist im Rahmen eines <a href="https://odon.at/en/internships/" target="_blank" rel="noopener noreferrer">Praktikums</a> bei ODON entstanden, durchgeführt von <a href="https://www.linkedin.com/in/michael-ebalukhe-639b90421" target="_blank" rel="noopener noreferrer">Michael Ebalukhe</a>. Das Projekt ist unter der CC BY 4.0 Lizenz auf <a href="https://github.com/odon-at/open-data-radar/" target="_blank" rel="noopener noreferrer">GitHub</a> veröffentlicht. Bei Interesse an einer Mitarbeit freuen wir uns über eine E-Mail an <a href="mailto:info@odon.at">info@odon.at</a>.</p>
     </div>
   </div>
 
-  <div class="table-responsive shadow-sm">
-    <table class="table table-striped table-hover bg-white align-middle mb-0 datasets-table">
-      <colgroup>
-        <col style="width: 15%">
-        <col style="width: 19%">
-        <col style="width: 10%">
-        <col style="width: 8%">
-        <col style="width: 18%">
-        <col style="width: 8%">
-        <col style="width: 22%">
-      </colgroup>
-      <thead class="table-dark">
-        <tr>
-          <th data-sort="name" data-type="text">Name<span class="sort-arrow">▲</span></th>
-          <th data-sort="beschreibung" data-type="text">Beschreibung<span class="sort-arrow">▲</span></th>
-          <th data-sort="link" data-type="text">Link<span class="sort-arrow">▲</span></th>
-          <th data-sort="technisch" data-type="number">Technische Offenheit (ODMM)<span class="sort-arrow">▲</span></th>
-          <th data-sort="begruendungT" data-type="text">Begründung (T)<span class="sort-arrow">▲</span></th>
-          <th data-sort="rechtlich" data-type="number">Rechtliche Offenheit (ODMM)<span class="sort-arrow">▲</span></th>
-          <th data-sort="begruendungL" data-type="text">Begründung (L)<span class="sort-arrow">▲</span></th>
-        </tr>
-      </thead>
-      <tbody id="tableBody"></tbody>
-    </table>
+  <div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+      <div class="row g-2 align-items-center">
+        <div class="col-12 col-md-5">
+          <div class="input-group">
+            <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+            <input type="search" id="filterInput" class="form-control" placeholder="Datensätze durchsuchen …" aria-label="Freitextfilter">
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <select id="technischFilter" class="form-select" aria-label="Nach technischer Offenheit filtern">
+            <option value="">Technische Offenheit: alle</option>
+            <option value="4" title="Über API bzw. standardisierte Schnittstelle automatisiert abrufbar">T4 – API / automatisiert nutzbar</option>
+            <option value="3" title="Strukturiertes, nicht-proprietäres, maschinenlesbares Format (z. B. CSV, GeoJSON)">T3 – Strukturiert & maschinenlesbar</option>
+            <option value="2" title="Maschinenlesbar, aber proprietäres oder unzureichend dokumentiertes Format (z. B. Shapefile, ZIP)">T2 – Eingeschränkt maschinenlesbar</option>
+            <option value="1" title="Extraktion erforderlich: Daten liegen vor, müssen aber erst extrahiert werden, z. B. mit KI-Unterstützung aus einem PDF">T1 – Extraktion erforderlich</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-3">
+          <select id="rechtlichFilter" class="form-select" aria-label="Nach rechtlicher Offenheit filtern">
+            <option value="">Rechtliche Offenheit: alle</option>
+            <option value="4" title="Gemeinfrei bzw. ohne Nutzungsbeschränkung, z. B. CC0">L4 – Vollständig offen</option>
+            <option value="3" title="Offene Lizenz mit Pflicht zur Namensnennung, z. B. CC BY 4.0">L3 – Offen mit Namensnennung</option>
+            <option value="2" title="Nutzung nur mit Einschränkungen möglich, z. B. nicht-kommerziell">L2 – Eingeschränkt nutzbar</option>
+            <option value="1" title="Keine eindeutig ausgewiesene Lizenz erkennbar">L1 – Lizenz unklar</option>
+          </select>
+        </div>
+      </div>
+      <div class="mt-2">
+        <span id="rowCount" class="badge text-bg-secondary"></span>
+      </div>
+    </div>
   </div>
 
-  <p class="text-muted small mt-3">Quelle: <a href="data/datasets.md">data/datasets.md</a></p>
+  <div class="card border-0 shadow-sm overflow-hidden">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle mb-0 datasets-table">
+        <colgroup>
+          <col style="width: 13%">
+          <col style="width: 17%">
+          <col style="width: 10%">
+          <col style="width: 11%">
+          <col style="width: 16%">
+          <col style="width: 11%">
+          <col style="width: 20%">
+        </colgroup>
+        <thead class="table-dark">
+          <tr>
+            <th data-sort="name" data-type="text">Name<i class="bi bi-caret-up-fill sort-arrow"></i></th>
+            <th data-sort="beschreibung" data-type="text">Beschreibung<i class="bi bi-caret-up-fill sort-arrow"></i></th>
+            <th data-sort="link" data-type="text">Link<i class="bi bi-caret-up-fill sort-arrow"></i></th>
+            <th data-sort="technisch" data-type="number" title="Bewertung der technischen Offenheit nach dem ODMM">Technische Offenheit<i class="bi bi-caret-up-fill sort-arrow"></i></th>
+            <th data-sort="begruendungT" data-type="text">Begründung (T)<i class="bi bi-caret-up-fill sort-arrow"></i></th>
+            <th data-sort="rechtlich" data-type="number" title="Bewertung der rechtlichen Offenheit nach dem ODMM">Rechtliche Offenheit<i class="bi bi-caret-up-fill sort-arrow"></i></th>
+            <th data-sort="begruendungL" data-type="text">Begründung (L)<i class="bi bi-caret-up-fill sort-arrow"></i></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="text-muted small mt-3"><i class="bi bi-file-earmark-text me-1"></i>Quelle: <a href="data/datasets.md">data/datasets.md</a></p>
 </div>
 
 <script>
@@ -131,14 +154,14 @@
   let sortDir = 1; // 1 = ascending, -1 = descending
 
   function ratingBadge(value, prefix) {
-    const variant = value >= 5 ? "success" : value >= 4 ? "primary" : value >= 3 ? "warning text-dark" : "danger";
-    return `<span class="badge bg-${variant}">${prefix}${value}</span>`;
+    const variant = value >= 4 ? "success" : value >= 3 ? "primary" : value >= 2 ? "warning" : "danger";
+    return `<span class="badge text-bg-${variant}">${prefix}${value}</span>`;
   }
 
   function linkCell(url) {
     let label = url;
     try { label = new URL(url).hostname.replace(/^www\./, ""); } catch (e) { /* keep raw url */ }
-    return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} <i class="bi bi-box-arrow-up-right small"></i></a>`;
   }
 
   function render() {
