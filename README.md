@@ -1,40 +1,42 @@
-# Open Data Radar
+# Open Data Radar 🇦🇹
 
-**Rating how open Austrian open data really is**
+ODMM-based openness rating for Austrian open data.
 
-*ODON Internship · 2–3 weeks*
+## What it is
 
-How reusable is Austrian open data, really — legally and technically? Nobody's put both sides in one place before. This project explores turning ODON's ODMM rating model into something public and searchable, so that question gets an actual answer instead of a guess.
+Open Data Radar is a listing of open data with relevance to Austria. Each dataset is assessed for its **technical** and **legal** openness using ODON's [ODMM](https://odon.at/en/open-data/#odmm) — a model for rating how freely a dataset can actually be used, not just whether it's labeled "open".
 
-Details below are a starting point, not a fixed spec — scope, exact datasets, and deliverables get shaped along the way.
+## What's inside
 
-## Roughly, the project involves
+The current batch covers 33 Austrian traffic and mobility datasets (more categories are expected to follow). For each one, [`index.html`](index.html) shows:
 
-- Picking a batch of Austrian datasets and rating them for legal and technical openness
-- Turning that rating process into something more repeatable — a script, a checklist, maybe a small API
-- Making the results visible — a simple page or mockup where the ratings can be browsed
+- A searchable, sortable table of all datasets
+- Technical openness rating (T1–T4, ODMM) with a plain-language explanation for each level
+- Legal openness rating (L1–L4, ODMM) with a plain-language explanation for each level
+- Filter dropdowns to narrow down by either rating
+- A German/English toggle for the page's intro text
 
-## Possible shape over 2–3 weeks
+## Data & methodology
 
-Something like: start by selecting and logging datasets, then rate them and look for ways to automate parts of the check, then pull it together into a small prototype and a way to present it. The exact split of work (data vs. engineering vs. presentation) depends on who's involved and what's interesting to dig into.
+The ratings and their justifications live in [`data/datasets.md`](data/datasets.md) — that's the source of truth the site is built from. The rating scale itself comes from ODON's [ODMM](https://odon.at/en/open-data/#odmm).
 
-## Skills that help
+## Running it locally
 
-Some Python/scripting, an interest in data licensing, basic HTML/CSS, and a knack for noticing when something's off.
-
-## What might come out of it
-
-A set of rated datasets, a rough pipeline for doing more of this, and some form of public-facing register — shaped by whatever turns out to be worth building.
-
-## Local development
-
-The current prototype is a single static page: [index.html](index.html). No build step or server is required — just open it directly in a browser:
+The site is a single static page, no build step or server required:
 
 ```
 open index.html
 ```
 
-(On Linux/Windows, double-click the file or use `xdg-open index.html` / `start index.html`.)
+(On Linux/Windows: double-click the file, or use `xdg-open index.html` / `start index.html`.)
+
+## Origin & credits
+
+This version was built during an [internship](https://odon.at/en/internships/) at ODON by [Michael Ebalukhe](https://www.linkedin.com/in/michael-ebalukhe-639b90421).
+
+## License & contributing
+
+This project is published under the CC BY 4.0 license. If you're interested in contributing, send us an email at [info@odon.at](mailto:info@odon.at).
 
 ---
 
