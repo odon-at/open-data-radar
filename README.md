@@ -4,13 +4,13 @@ ODMM-based openness rating for Austrian open data.
 
 ## What it is
 
-Open Data Radar is a listing of open data with relevance to Austria. Each dataset is assessed for its **technical** and **legal** openness using ODON's [ODMM](https://odon.at/en/open-data/#odmm) — a model for rating how freely a dataset can actually be used, not just whether it's labeled "open".
+Open Data Radar is a listing of open data with relevance to Austria. Each entry is assessed for its **technical** and **legal** openness using ODON's [ODMM](https://odon.at/en/open-data/#odmm) — a model for rating how freely a dataset can actually be used, not just whether it's labeled "open".
 
 ## What's inside
 
-The current batch covers 33 Austrian traffic and mobility datasets (more categories are expected to follow). For each one, [`index.html`](index.html) shows:
+The current batch covers 33 entries on Austrian traffic and mobility data (more categories are expected to follow). For each one, [`index.html`](index.html) shows:
 
-- A searchable, sortable table of all datasets
+- A searchable, sortable table of all entries
 - Technical openness rating (T1–T4, ODMM) with a plain-language explanation for each level
 - Legal openness rating (L1–L4, ODMM) with a plain-language explanation for each level
 - Filter dropdowns to narrow down by either rating

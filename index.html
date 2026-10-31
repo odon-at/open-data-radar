@@ -43,12 +43,12 @@
     <div class="card-body p-4">
       <div id="introDe" class="lang-block">
         <p class="mb-2 fs-5"><strong>Das Open Data Radar ist eine Auflistung von Open Data mit Bezug zu Österreich.</strong></p>
-        <p class="mb-2">Jeder Datensatz wird mithilfe des <a href="https://odon.at/en/open-data/#odmm" target="_blank" rel="noopener noreferrer">ODMM</a> von ODON hinsichtlich seiner technischen und rechtlichen Offenheit bewertet.</p>
+        <p class="mb-2">Jeder Eintrag wird mithilfe des <a href="https://odon.at/en/open-data/#odmm" target="_blank" rel="noopener noreferrer">ODMM</a> von ODON hinsichtlich seiner technischen und rechtlichen Offenheit bewertet.</p>
         <p class="text-muted small mb-0">Die aktuelle Version ist im Rahmen eines <a href="https://odon.at/en/internships/" target="_blank" rel="noopener noreferrer">Praktikums</a> bei ODON entstanden, durchgeführt von <a href="https://www.linkedin.com/in/michael-ebalukhe-639b90421" target="_blank" rel="noopener noreferrer">Michael Ebalukhe</a>. Das Projekt ist unter der CC BY 4.0 Lizenz auf <a href="https://github.com/odon-at/open-data-radar/" target="_blank" rel="noopener noreferrer">GitHub</a> veröffentlicht. Bei Interesse an einer Mitarbeit freuen wir uns über eine E-Mail an <a href="mailto:info@odon.at">info@odon.at</a>.</p>
       </div>
       <div id="introEn" class="lang-block d-none">
         <p class="mb-2 fs-5"><strong>The Open Data Radar is a listing of open data related to Austria.</strong></p>
-        <p class="mb-2">Each dataset is assessed for its technical and legal openness using the <a href="https://odon.at/en/open-data/#odmm" target="_blank" rel="noopener noreferrer">ODMM</a> from ODON.</p>
+        <p class="mb-2">Each entry is assessed for its technical and legal openness using the <a href="https://odon.at/en/open-data/#odmm" target="_blank" rel="noopener noreferrer">ODMM</a> from ODON.</p>
         <p class="text-muted small mb-0">The current version was created as part of an <a href="https://odon.at/en/internships/" target="_blank" rel="noopener noreferrer">internship</a> at ODON, carried out by <a href="https://www.linkedin.com/in/michael-ebalukhe-639b90421" target="_blank" rel="noopener noreferrer">Michael Ebalukhe</a>. The project is published under the CC BY 4.0 license on <a href="https://github.com/odon-at/open-data-radar/" target="_blank" rel="noopener noreferrer">GitHub</a>. If you're interested in contributing to the project, feel free to send us an email at <a href="mailto:info@odon.at">info@odon.at</a>.</p>
       </div>
     </div>
@@ -60,7 +60,7 @@
         <div class="col-12 col-md-5">
           <div class="input-group">
             <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
-            <input type="search" id="filterInput" class="form-control" placeholder="Datensätze durchsuchen …" aria-label="Freitextfilter">
+            <input type="search" id="filterInput" class="form-control" placeholder="Einträge durchsuchen …" aria-label="Freitextfilter">
           </div>
         </div>
         <div class="col-12 col-md-4">
@@ -226,7 +226,7 @@
       `).join("")
       : `<tr><td colspan="7" class="text-center text-muted py-4">Keine Treffer.</td></tr>`;
 
-    rowCount.textContent = `${rows.length} von ${datasets.length} Datensätzen`;
+    rowCount.textContent = `${rows.length} von ${datasets.length} Einträgen`;
   }
 
   headers.forEach(th => {
