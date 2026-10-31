@@ -18,11 +18,34 @@
   .datasets-table { table-layout: fixed; width: 100%; }
   .datasets-table td { overflow-wrap: break-word; hyphens: auto; }
   .datasets-table th { overflow-wrap: normal; }
+  .hero {
+    background:
+      radial-gradient(circle at 82% 45%, rgba(13, 110, 253, .28), transparent 42%),
+      linear-gradient(180deg, #212529 0%, #15202d 100%);
+    padding: 3rem 0 5rem;
+    overflow: hidden;
+  }
+  .hero-eyebrow { color: #6ea8fe; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .hero-lead { color: rgba(255, 255, 255, .75); max-width: 40rem; }
+  .hero-stat {
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, .8);
+    font-size: .875rem;
+    padding: .35rem .9rem;
+  }
+  .hero-stat strong { color: #fff; }
+  .hero-radar { position: absolute; right: .75rem; top: 50%; transform: translateY(-50%); width: 260px; height: 260px; pointer-events: none; }
+  .hero-sweep { transform-origin: 140px 140px; animation: sweep 6s linear infinite; }
+  @keyframes sweep { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .hero-sweep { animation: none; } }
+  .filter-card { margin-top: -2.75rem; position: relative; }
 </style>
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
 
-<nav class="navbar navbar-dark bg-dark border-bottom border-body">
+<nav class="navbar navbar-dark bg-dark">
   <div class="container-lg">
     <span class="navbar-brand mb-0 h1"><i class="bi bi-broadcast me-2"></i>Open Data Radar <span aria-hidden="true">🇦🇹</span></span>
     <div class="d-flex align-items-center gap-2">
@@ -37,24 +60,52 @@
   </div>
 </nav>
 
-<div class="container-lg py-4 py-lg-5">
-
-  <div class="card border-0 shadow-sm mb-4">
-    <div class="card-body p-4">
-      <div id="introDe" class="lang-block">
-        <p class="mb-2 fs-5"><strong>Das Open Data Radar ist eine Auflistung von Open Data mit Bezug zu Österreich.</strong></p>
-        <p class="mb-2">Jeder Eintrag wird mithilfe des <a href="https://odon.at/en/open-data/#odmm" target="_blank" rel="noopener noreferrer">ODMM</a> von ODON hinsichtlich seiner technischen und rechtlichen Offenheit bewertet.</p>
-        <p class="text-muted small mb-0">Die aktuelle Version ist im Rahmen eines <a href="https://odon.at/en/internships/" target="_blank" rel="noopener noreferrer">Praktikums</a> bei ODON entstanden, durchgeführt von <a href="https://www.linkedin.com/in/michael-ebalukhe-639b90421" target="_blank" rel="noopener noreferrer">Michael Ebalukhe</a>. Das Projekt ist unter der CC BY 4.0 Lizenz auf <a href="https://github.com/odon-at/open-data-radar/" target="_blank" rel="noopener noreferrer">GitHub</a> veröffentlicht. Bei Interesse an einer Mitarbeit freuen wir uns über eine E-Mail an <a href="mailto:info@odon.at">info@odon.at</a>.</p>
+<header class="hero text-white">
+  <div class="container-lg position-relative">
+    <div class="col-lg-8">
+      <div data-lang-content="de">
+        <p class="hero-eyebrow mb-2">Open Data · Österreich</p>
+        <h1 class="fs-2 fw-bold lh-sm mb-3">Das Open Data Radar ist eine Auflistung von Open Data mit Bezug zu Österreich.</h1>
+        <p class="hero-lead mb-4">Jeder Eintrag wird mithilfe des <a class="link-light" href="https://odon.at/en/open-data/#odmm" target="_blank" rel="noopener noreferrer">ODMM</a> von ODON hinsichtlich seiner technischen und rechtlichen Offenheit bewertet.</p>
       </div>
-      <div id="introEn" class="lang-block d-none">
-        <p class="mb-2 fs-5"><strong>The Open Data Radar is a listing of open data related to Austria.</strong></p>
-        <p class="mb-2">Each entry is assessed for its technical and legal openness using the <a href="https://odon.at/en/open-data/#odmm" target="_blank" rel="noopener noreferrer">ODMM</a> from ODON.</p>
-        <p class="text-muted small mb-0">The current version was created as part of an <a href="https://odon.at/en/internships/" target="_blank" rel="noopener noreferrer">internship</a> at ODON, carried out by <a href="https://www.linkedin.com/in/michael-ebalukhe-639b90421" target="_blank" rel="noopener noreferrer">Michael Ebalukhe</a>. The project is published under the CC BY 4.0 license on <a href="https://github.com/odon-at/open-data-radar/" target="_blank" rel="noopener noreferrer">GitHub</a>. If you're interested in contributing to the project, feel free to send us an email at <a href="mailto:info@odon.at">info@odon.at</a>.</p>
+      <div data-lang-content="en" class="d-none">
+        <p class="hero-eyebrow mb-2">Open Data · Austria</p>
+        <h1 class="fs-2 fw-bold lh-sm mb-3">The Open Data Radar is a listing of open data related to Austria.</h1>
+        <p class="hero-lead mb-4">Each entry is assessed for its technical and legal openness using the <a class="link-light" href="https://odon.at/en/open-data/#odmm" target="_blank" rel="noopener noreferrer">ODMM</a> from ODON.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <span class="hero-stat"><strong id="statTotal"></strong> <span data-lang-content="de">Einträge</span><span data-lang-content="en" class="d-none">entries</span></span>
+        <span class="hero-stat"><strong id="statTechnisch"></strong> <span data-lang-content="de">maschinenlesbar (T3+)</span><span data-lang-content="en" class="d-none">machine-readable (T3+)</span></span>
+        <span class="hero-stat"><strong id="statRechtlich"></strong> <span data-lang-content="de">offen lizenziert (L3+)</span><span data-lang-content="en" class="d-none">openly licensed (L3+)</span></span>
       </div>
     </div>
+    <svg class="hero-radar d-none d-lg-block" viewBox="0 0 280 280" aria-hidden="true">
+      <defs>
+        <linearGradient id="sweepGradient" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#6ea8fe" stop-opacity=".5"/>
+          <stop offset="1" stop-color="#6ea8fe" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="rgba(255,255,255,.16)">
+        <circle cx="140" cy="140" r="130"/>
+        <circle cx="140" cy="140" r="97"/>
+        <circle cx="140" cy="140" r="65"/>
+        <circle cx="140" cy="140" r="32"/>
+        <path d="M140 10V270M10 140H270"/>
+      </g>
+      <path class="hero-sweep" d="M140 140L140 10A130 130 0 0 1 232 48Z" fill="url(#sweepGradient)"/>
+      <circle cx="196" cy="88" r="4" fill="#75b798"/>
+      <circle cx="92" cy="104" r="3.5" fill="#6ea8fe"/>
+      <circle cx="178" cy="196" r="3.5" fill="#6ea8fe"/>
+      <circle cx="74" cy="182" r="3" fill="#ea868f"/>
+      <circle cx="140" cy="140" r="4" fill="#fff"/>
+    </svg>
   </div>
+</header>
 
-  <div class="card border-0 shadow-sm mb-3">
+<div class="container-lg flex-grow-1 pb-4 pb-lg-5">
+
+  <div class="card border-0 shadow filter-card mb-3">
     <div class="card-body">
       <div class="row g-2 align-items-center">
         <div class="col-12 col-md-5">
@@ -115,9 +166,22 @@
       </table>
     </div>
   </div>
-
-  <p class="text-muted small mt-3"><i class="bi bi-file-earmark-text me-1"></i>Quelle: <a href="data/datasets.md">data/datasets.md</a></p>
 </div>
+
+<footer class="border-top bg-body py-4 small text-body-secondary">
+  <div class="container-lg">
+    <div class="row g-3">
+      <div class="col-md-8">
+        <p data-lang-content="de" class="mb-0">Die aktuelle Version ist im Rahmen eines <a href="https://odon.at/en/internships/" target="_blank" rel="noopener noreferrer">Praktikums</a> bei ODON entstanden, durchgeführt von <a href="https://www.linkedin.com/in/michael-ebalukhe-639b90421" target="_blank" rel="noopener noreferrer">Michael Ebalukhe</a>. Das Projekt ist unter der CC BY 4.0 Lizenz auf <a href="https://github.com/odon-at/open-data-radar/" target="_blank" rel="noopener noreferrer">GitHub</a> veröffentlicht. Bei Interesse an einer Mitarbeit freuen wir uns über eine E-Mail an <a href="mailto:info@odon.at">info@odon.at</a>.</p>
+        <p data-lang-content="en" class="mb-0 d-none">The current version was created as part of an <a href="https://odon.at/en/internships/" target="_blank" rel="noopener noreferrer">internship</a> at ODON, carried out by <a href="https://www.linkedin.com/in/michael-ebalukhe-639b90421" target="_blank" rel="noopener noreferrer">Michael Ebalukhe</a>. The project is published under the CC BY 4.0 license on <a href="https://github.com/odon-at/open-data-radar/" target="_blank" rel="noopener noreferrer">GitHub</a>. If you're interested in contributing to the project, feel free to send us an email at <a href="mailto:info@odon.at">info@odon.at</a>.</p>
+      </div>
+      <div class="col-md-4 text-md-end">
+        <p class="mb-1"><i class="bi bi-file-earmark-text me-1"></i><span data-lang-content="de">Quelle:</span><span data-lang-content="en" class="d-none">Source:</span> <a href="data/datasets.md">data/datasets.md</a></p>
+        <p class="mb-0"><a href="https://odon.at" target="_blank" rel="noopener noreferrer">odon.at</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
 
 <script>
   const datasets = [
@@ -156,13 +220,16 @@
     { name: "Mobilitätsdaten Radverkehr", beschreibung: "Sammlung von Radverkehrsdaten Österreichs.", link: "https://mobilitydata.gv.at/daten", technisch: 4, begruendungT: "API, offene Standards und strukturierte Daten ermöglichen automatisierte Verarbeitung und Integration.", rechtlich: 3, begruendungL: "Offene Lizenz erlaubt Nutzung und Bearbeitung mit Namensnennung." },
   ];
 
+  document.getElementById("statTotal").textContent = datasets.length;
+  document.getElementById("statTechnisch").textContent = datasets.filter(row => row.technisch >= 3).length;
+  document.getElementById("statRechtlich").textContent = datasets.filter(row => row.rechtlich >= 3).length;
+
   const langButtons = document.querySelectorAll("[data-lang]");
-  const introDe = document.getElementById("introDe");
-  const introEn = document.getElementById("introEn");
+  const langContent = document.querySelectorAll("[data-lang-content]");
 
   function setLang(lang) {
-    introDe.classList.toggle("d-none", lang !== "de");
-    introEn.classList.toggle("d-none", lang !== "en");
+    langContent.forEach(el => el.classList.toggle("d-none", el.dataset.langContent !== lang));
+    document.documentElement.lang = lang;
     langButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.lang === lang));
     localStorage.setItem("odr-lang", lang);
   }

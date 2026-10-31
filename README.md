@@ -14,7 +14,7 @@ The current batch covers 33 entries on Austrian traffic and mobility data (more 
 - Technical openness rating (T1–T4, ODMM) with a plain-language explanation for each level
 - Legal openness rating (L1–L4, ODMM) with a plain-language explanation for each level
 - Filter dropdowns to narrow down by either rating
-- A German/English toggle for the page's intro text
+- A German/English toggle for the page's intro and footer text
 
 ## Data & methodology
 
