@@ -40,6 +40,8 @@ This version was built during an [internship](https://odon.at/en/internships/) a
 
 This project is published under the CC BY 4.0 license. If you're interested in contributing, send us an email at [info@odon.at](mailto:info@odon.at).
 
+Bootstrap 5.3.3 and Bootstrap Icons 1.11.3 (both MIT-licensed) are stored locally in [`vendor/`](vendor/), so the page loads nothing from other servers.
+
 ---
 
 [odon.at](https://odon.at)
